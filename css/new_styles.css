@@ -1,0 +1,597 @@
+/* ============================================================
+   БАЗА
+   ============================================================ */
+:root {
+  --bg: #d69595;
+  --bg-soft: #e9b7b7;
+  --card: #ffffff;
+  --card-alt: #f7eeee;
+  --text: #2b1f1f;
+  --text-muted: #7a5c5c;
+  --accent: #453b3b;
+  --accent-hover: #5a4d4d;
+  --border: #c9a9a9;
+  --success: #2e7d32;
+  --danger: #c62828;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+  --font: 'Arial Rounded MT Bold', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+  width: 100%;
+  font-family: var(--font);
+  background: linear-gradient(160deg, #e9b7b7 0%, #d69595 45%, #c98282 100%);
+  color: var(--text);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+
+/* ============================================================
+   ГЛАВНЫЙ ЭКРАН
+   ============================================================ */
+#body_window {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 720px;
+  min-height: 95vh;
+  padding: 16px;
+  gap: 16px;
+}
+
+#header_body_window {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+#title {
+  font-size: clamp(20px, 5.5vmin, 34px);
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+#info_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: clamp(44px, 10vmin, 60px);
+  height: clamp(44px, 10vmin, 60px);
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: var(--accent);
+  color: #fff;
+  font-size: clamp(20px, 5vmin, 30px);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+#info_button:active {
+  transform: scale(0.94);
+  background: var(--accent-hover);
+}
+
+#blood_presshur_30days_history_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+  min-height: 56px;
+  padding: 14px 20px;
+  font-size: clamp(15px, 3.8vmin, 20px);
+  text-align: center;
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+#blood_presshur_30days_history_button:active {
+  background: var(--accent-hover);
+  transform: scale(0.98);
+}
+
+/* ============================================================
+   ТАБЛИЦА 5 ДНЕЙ
+   ============================================================ */
+#blood_presshur_7days_history {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+#seven_days_block {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+#free {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 12px;
+  font-size: clamp(14px, 3.4vmin, 18px);
+  color: #fff;
+  background: var(--accent);
+  text-align: center;
+}
+
+.day {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+
+.day > * {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 10px 12px;
+  font-size: clamp(12px, 3vmin, 15px);
+  color: #fff;
+  background: var(--accent);
+  white-space: nowrap;
+}
+
+.timesOfDay {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  border-left: 1px solid var(--border);
+}
+
+.timesOfDay .values {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 6px 4px;
+  font-size: clamp(12px, 3vmin, 15px);
+  color: var(--text);
+  background: var(--card-alt);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timesOfDay .values:first-child {
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ============================================================
+   КНОПКА "ДОБАВИТЬ"
+   ============================================================ */
+#openInputWindow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+  min-height: 60px;
+  padding: 16px 20px;
+  font-size: clamp(15px, 4vmin, 20px);
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+#openInputWindow:active {
+  background: var(--accent-hover);
+  transform: scale(0.98);
+}
+
+/* ============================================================
+   ЭКРАН ВВОДА
+   ============================================================ */
+#input_window {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 720px;
+  min-height: 100vh;
+  padding: 16px;
+  gap: 16px;
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: clamp(44px, 10vmin, 60px);
+  height: clamp(44px, 10vmin, 60px);
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: var(--accent);
+  color: #fff;
+  font-size: clamp(20px, 5vmin, 30px);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.backButton:active {
+  background: var(--accent-hover);
+  transform: scale(0.94);
+}
+
+#blood_preshur_input {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  max-width: 480px;
+  min-height: 55vh;
+  padding: 20px;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+#todayValue {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: var(--font);
+  font-size: clamp(15px, 3.8vmin, 18px);
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#timeOfDaySelect {
+  width: 100%;
+  max-width: 320px;
+  padding: 10px 12px;
+  font-family: var(--font);
+  font-size: clamp(15px, 3.8vmin, 18px);
+  text-align: center;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+#blood_preshur_input_form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 14px;
+}
+
+.blood_preshur_title_box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.blood_preshur_title {
+  font-size: clamp(14px, 3.6vmin, 18px);
+  color: var(--text-muted);
+}
+
+.inputPreshurInput {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: var(--font);
+  font-size: clamp(18px, 5vmin, 24px);
+  text-align: center;
+  color: var(--text);
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inputPreshurInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(69, 59, 59, 0.15);
+}
+
+#form_output_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 16px 20px;
+  font-size: clamp(16px, 4.5vmin, 22px);
+  color: #fff;
+  background: var(--success);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+#form_output_button:active {
+  transform: scale(0.98);
+  filter: brightness(0.95);
+}
+
+/* ============================================================
+   ЭКРАН ИНФОРМАЦИИ
+   ============================================================ */
+#info_window {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  width: 100%;
+  max-width: 720px;
+  min-height: 85vh;
+  padding: 16px;
+}
+
+#informationBlock {
+  width: 100%;
+  padding: 20px;
+  font-family: var(--font);
+  font-size: clamp(14px, 3.4vmin, 17px);
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+#informationBlock strong {
+  color: var(--danger);
+}
+
+/* ============================================================
+   ЭКРАН 30 ДНЕЙ
+   ============================================================ */
+#info30dayWindow {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+  min-height: 85vh;
+  padding: 16px;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+#a30days_free {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 12px;
+  font-size: clamp(14px, 3.4vmin, 18px);
+  color: #fff;
+  background: var(--accent);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* ============================================================
+   ОВЕРЛЕИ / УВЕДОМЛЕНИЯ
+   ============================================================ */
+#empty_input,
+#goodInput {
+  display: none;
+  position: fixed;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 20;
+  padding: 16px;
+}
+
+#empty_input_block,
+#good_input_block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(80vw, 420px);
+  min-height: 100px;
+  padding: 20px;
+  font-family: var(--font);
+  font-size: clamp(16px, 4.5vmin, 22px);
+  text-align: center;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
+#empty_input_block {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+#good_input_block {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+/* ============================================================
+   ЗАГРУЗКА (#LOL)
+   ============================================================ */
+#LOL {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.95);
+  z-index: 30;
+  color: var(--danger);
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: clamp(24px, 6vh, 48px);
+  overflow: hidden;
+}
+
+.spinner {
+  height: 1.2em;
+  width: 1.2em;
+  border-left: 0.15em solid var(--success);
+  border-bottom: 0.15em solid var(--success);
+  border-right: 0.15em solid var(--success);
+  border-top: 0.15em solid transparent;
+  border-radius: 50%;
+  animation: spinner 1s linear infinite;
+}
+
+@keyframes spinner {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   РЕКЛАМНЫЙ ОВЕРЛЕЙ
+   ============================================================ */
+#adv_block_flex {
+  display: none;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background: #fff;
+  z-index: 40;
+}
+
+#adv_block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: var(--font);
+  font-size: clamp(16px, 5vmin, 28px);
+  text-align: center;
+  color: var(--text);
+}
+
+/* ============================================================
+   МЕЛКИЕ УТИЛИТЫ
+   ============================================================ */
+.in30daysBack {
+  align-self: flex-start;
+}
+
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
+@media (max-width: 420px) {
+  #body_window { padding: 10px; gap: 10px; }
+  #input_window,
+  #info_window,
+  #info30dayWindow { padding: 10px; }
+
+  .date { padding: 8px 8px; font-size: 11px; }
+  .timesOfDay .values { padding: 5px 3px; font-size: 11px; }
+
+  #blood_preshur_input { padding: 14px; gap: 12px; }
+  #blood_preshur_input_form { gap: 10px; }
+}
+
+@media (min-width: 768px) {
+  #body_window { padding: 24px; gap: 20px; }
+  #input_window,
+  #info_window,
+  #info30dayWindow { padding: 24px; }
+
+  #blood_preshur_input_form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .blood_preshur_title_box { gap: 8px; }
+}
+
+@media (min-width: 1024px) {
+  #title { font-size: 36px; }
+  #openInputWindow,
+  #blood_presshur_30days_history_button,
+  #form_output_button { max-width: 420px; }
+}
