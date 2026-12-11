@@ -77,13 +77,13 @@ show_baner = () => {
 
 
 show_fullscreen_ad = () => {
-        document.getElementById("adv_block_flex").style.display = "flex";                               
         setTimeout(function(){
             document.getElementById("adv_block").innerText = "Реклама будет показана через " + "3";
         },1)
         setTimeout(function(){
             document.getElementById("adv_block").innerText = "Реклама будет показана через " + "2";
         },1000)
+        document.getElementById("adv_block_flex").style.display = "flex";                               
         setTimeout(function(){
             document.getElementById("adv_block").innerText = "Реклама будет показана через " + "1";
         },2000)
