@@ -82,8 +82,8 @@ show_fullscreen_ad = () => {
         },1)
         setTimeout(function(){
             document.getElementById("adv_block").innerText = "Реклама будет показана через " + "2";
+            document.getElementById("adv_block_flex").style.display = "flex";                               
         },1000)
-        document.getElementById("adv_block_flex").style.display = "flex";                               
         setTimeout(function(){
             document.getElementById("adv_block").innerText = "Реклама будет показана через " + "1";
         },2000)
