@@ -5,7 +5,7 @@ infoWindow = document.getElementById("info_window")
 info30dayWindow = document.getElementById("info30dayWindow")
 
 
-ads_showed = false;
+ads_showed = true;
 show_baner()
 
 
