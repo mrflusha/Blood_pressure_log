@@ -5,31 +5,22 @@ infoWindow = document.getElementById("info_window")
 info30dayWindow = document.getElementById("info30dayWindow")
 
 
-ads_showed = true;
+ads_showed = false;
 show_baner()
 
 
 document.getElementById('openInputWindow').onclick = () => {
-	if (ads_showed === false) {
-		ads_showed = true
-		show_fullscreen_ad();
-	}
+
 	mainWindow.style.display = "none";
 	inputWindow.style.display = "flex";
 }
 document.getElementById('info_button').onclick = () => {
-	if (ads_showed === false) {
-		ads_showed = true
-		show_fullscreen_ad();
-	}
+
 	mainWindow.style.display = "none";
 	infoWindow.style.display = "flex";
 }
 document.getElementById('blood_presshur_30days_history_button').onclick = () => {
-	if (ads_showed === false) {
-		ads_showed = true
-		show_fullscreen_ad();
-	}
+
 	mainWindow.style.display = "none";
 	info30dayWindow.style.display = "flex";
 }
@@ -117,6 +108,10 @@ getValues = async () => {
 
 	document.getElementById("todayValue").value = `Сегодня: ${datesOfLastMonth[0].toLocaleDateString('ru-RU')}`
 	document.getElementById("form_output_button").onclick = async () => {
+		if (ads_showed === false) {
+			ads_showed = true
+			show_fullscreen_ad();
+		}
 		animateButton(document.getElementById("form_output_button"))
 		let valueOfUpper = document.getElementById("up").value
 		let valueOfDown = document.getElementById("down").value
